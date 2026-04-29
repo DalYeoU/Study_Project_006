@@ -72,36 +72,5 @@ void AMovingPlatform::Tick(float DeltaTime)
 			MeshComp->AddLocalRotation(NewRotation);
 		}
 	}
-	
-	///			아래의 방법으로 하게 되니 액터 자체를 회전시키다보니 액터가 바라보는 방향도 틀어지게됨
-	///			그래서 위의 방법으로 개선함
-	// FRotator NewRotation = FRotator(0.0f, RotationSpeed * DeltaTime, 0.0f);
-	// AddActorLocalRotation(NewRotation);
-	
-	///			DotProduct(내적)을 활용한 코드
-	///			시작점에서 얼마나 멀어져있는지를 읽어와서 왕복운동하게 만듬
-	///			딱딱하게 움직이는 방식이라 폐기하고 가감속 적용한 버전으로 새롭게 구현함
-	// FVector CurrentLocation = GetActorLocation();
-	// FVector ForwardDir = GetActorForwardVector();
-	//
-	// CurrentLocation += (GetActorForwardVector() * MoveSpeed * DeltaTime);
-	// SetActorLocation(CurrentLocation);
-	//
-	// FVector Offset = CurrentLocation - StartLocation;
-	//
-	// float CurrentDistance = FVector::DotProduct(Offset, ForwardDir);
- //    
-	// if (CurrentDistance >= MaxRange && MoveSpeed > 0)
-	// {
-	// 	MoveSpeed *= -1.0f;
-	// 	
-	// 	SetActorLocation(StartLocation + (ForwardDir * MaxRange));
-	// }
-	// else if (CurrentDistance <= -MaxRange && MoveSpeed < 0)
-	// {
-	// 	MoveSpeed *= -1.0f;
-	// 	
-	// 	SetActorLocation(StartLocation + (ForwardDir * -MaxRange));
-	// }
 }
 
